@@ -1,3 +1,20 @@
+案例/数据源/链接/文件名/重命名文件
+1.PageRank	
+YouTube	https://snap.stanford.edu/data/com-Youtube.html	
+com-youtube.ungraph.txt	
+page-rank-yt-data.txt
+
+2.Connected Components	
+LiveJournal	https://snap.stanford.edu/data/com-LiveJournal.html	
+com-lj.ungraph.txt	
+connected-components-lj-data.txt
+
+3.Triangle Count	
+Facebook	https://snap.stanford.edu/data/egonets-Facebook.html	
+facebook_combined.txt	
+triangle-count-fb-data.txt
+
+
 首先，我们在YouTube在线社交网络数据上运行PageRank。该数据集包括了真实的社区信息，基本上是用户所定义的其他用户可加入的群组。
 
 import org.apache.spark._
