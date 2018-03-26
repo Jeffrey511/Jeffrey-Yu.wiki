@@ -34,14 +34,12 @@ docker run --name worker1 -it -h worker1 sequenceiq/spark:1.6.0 bash
 docker run --name worker2 -it -h worker2 sequenceiq/spark:1.6.0 bash
 四个容器现在已经建立成功了，相互ping一下，若是平不通的话，请关闭本地的防火墙： service iptables stop（每次重启都必须配置）
 
-5、配置集群
-
-      
-
+5、配置集群      
 5.1 关闭每个容器上的hadoop集群
 
 cd /usr/local/hadoop-2.6.0/sbin/
 ./stop-all.sh
+
 5.2 配置每个容器上的hosts文件（每次重启都必须配置）
 
 vi /etc/hosts
@@ -54,12 +52,14 @@ fe00::0 ip6-localnet
 ff00::0 ip6-mcastprefix
 ff02::1 ip6-allnodes
 ff02::2 ip6-allrouters
+
 5.3 配置每个容器上hadoop的slaves文件
 
 vi /usr/local/hadoop-2.6.0/etc/hadoop/slaves
 配置为
 worker1
 worker2
+
 5.4 配置每个容器上core-site.xml
 
 vi /usr/local/hadoop-2.6.0/etc/hadoop/core-site.xml 配置为
@@ -69,6 +69,7 @@ vi /usr/local/hadoop-2.6.0/etc/hadoop/core-site.xml 配置为
           <value>hdfs://master:9000</value>
       </property>
 </configuration>
+
 5.5 配置每个容器上spark的slaves文件
 
 cd /usr/local/spark-1.6.0-bin-hadoop2.6/conf
@@ -77,6 +78,7 @@ vi slaves
 配置为
 worker1
 worker2
+
 5.6 配置每个容器上Spark的spark-env.sh
 
 cd /usr/local/spark-1.6.0-bin-hadoop2.6/conf/
@@ -91,6 +93,7 @@ export SPARK_EXECUTOR_INSTANCES=3
 export SPARK_MASTER_PORT=7077
 export SPARK_WORKER_MEMORY=1g
 export MASTER=spark://${SPARK_MASTER_IP}:${SPARK_MASTER_PORT}
+
 5.7 在每个容器上配置spark的yarn（每次重启都必须配置）
 
 cd /usr/local/spark-1.6.0-bin-hadoop2.6/yarn-remote-client/
@@ -140,16 +143,17 @@ cd /usr/local/spark-1.6.0-bin-hadoop2.6/yarn-remote-client/
          /usr/local/hadoop/share/hadoop/yarn/lib/*, /usr/local/hadoop/share/spark/*</value>
    </property>
 </configuration>
+
 5.8 在每个容器上配置hadoop集群（每次重启都必须配置）
 
 1> 创建存储目录
 /usr/local/hadoop-2.6.0/ 目录
 
 1>在hadoop的home下创建 
-
 mkdir -p dfs/name
 mkdir -p dfs/data
 mkdir -p tmp
+
 2> 修改core-site.xml
 <configuration>
       <property>
@@ -165,6 +169,7 @@ mkdir -p tmp
           <value>/usr/local/hadoop-2.6.0/tmp</value>
       </property>
   </configuration>
+
 3> 修改hdfs-site.xml
 <configuration>
     <property>
@@ -188,6 +193,7 @@ mkdir -p tmp
         <value>true</value>
     </property>
 </configuration>
+
 4> 修改mapred-site.xml
 cp mapred-site.xml.template mapred-site.xml
  
@@ -205,6 +211,7 @@ cp mapred-site.xml.template mapred-site.xml
         <value>master:19888</value>
     </property>
 </configuration>
+
 5> 配置yarn-site.xml（这里注意内存和cpu的设置）
 <configuration>
     <property>
@@ -273,10 +280,9 @@ cp mapred-site.xml.template mapred-site.xml
   </property>
 
 </configuration>
+
 6 启动spark集群
-
 6.1 在master上启动hadoop集群
-
 
 cd /usr/local/hadoop-2.6.0/sbin/
 ./start-all.sh
@@ -292,8 +298,8 @@ bash-4.1# jps
 1339 DataNode
 1417 NodeManager
 2290 Jps
-6.2 在master上启动spark集群
 
+6.2 在master上启动spark集群
 cd /usr/local/spark-1.4.0-bin-hadoop2.6/sbin/
 ./start-all.sh
 在master上查看
@@ -308,8 +314,8 @@ bash-4.1# jps
 1339 DataNode
 1417 NodeManager
 2290 Jps
-7、运行集群
 
+7、运行集群
 如果你配置了master的slaves文件，那么你只需要运行master中spark目录下的./sbin/start-all.sh即可，不然你就需要一个个去运行master和slaves了。在浏览器打开（你的mastre ip：8080） 可以看到如下spark各节点的状态。
 
 7、部署问题以及解决方案
