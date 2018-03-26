@@ -1,28 +1,26 @@
-Spark on Docker
 1、部署准备
-      Docker已经在Linux(CentOS和Ubuntu等)中完美适应，在两者中任一个都行,安装时尽量用最新的正式版本，可以减少不必要的麻烦。目前大多数教程都是基于spark1.4之前的，虽然1.6.0与之前的部署差别不大但还是有一些问题的
-      我们在此用的是
+Docker已经在Linux(CentOS和Ubuntu等)中完美适应，在两者中任一个都行,安装时尽量用最新的正式版本，可以减少不必要的麻烦。目前大多数教程都是基于spark1.4之前的，虽然1.6.0与之前的部署差别不大但还是有一些问题的
+
+我们在此用的是
 Docker 1.6.2
 Ubuntu 14.04 桌面版
 Spark 1.6.0
-      在安装完Docker后，你就可以拉Spark库啦，在此推荐sequenceiq/spark:1.6.0,在拉之前请解决外网https访问问题，因为公司服务器代理的原因在此我耗费啦一天半的时间，最终放弃。
 
-      另外，关于docker的安装什么的就不说啦，一大堆一大堆的都是教程，此外使用docker安装避免了直接部署的很多问题，例如java版本，Python之类的问题
+在安装完Docker后，你就可以拉Spark库啦，在此推荐sequenceiq/spark:1.6.0,在拉之前请解决外网https访问问题，因为公司服务器代理的原因在此我耗费啦一天半的时间，最终放弃。
+
+另外，关于docker的安装什么的就不说啦，一大堆一大堆的都是教程，此外使用docker安装避免了直接部署的很多问题，例如java版本，Python之类的问题
 
 2、拉取spark镜像
 
 docker pull sequenceiq/spark:1.6.0
 然后如果网络畅通的话会下载2.87G大小的镜像，所以需要等待很长时间，如果不能访问https请设置docker默认代理设置，即文件/etc/default/docker加入http_proxy和https_proxy，dokcer默认走自己的代理所以你设置的系统代理可能不起作用的哟
-
 成功后会显示镜像状态号，代表完成拉取
 
 3、编译镜像
-
 docker build --rm -t sequenceiq/spark:1.6.0 .
-      运行时将Docker-hub上的那个Dockerfile下载下来，放到你运行该指令的文件目录下 下载地址：https://github.com/sequenceiq/docker-spark/blob/master/Dockerfile
+运行时将Docker-hub上的那个Dockerfile下载下来，放到你运行该指令的文件目录下 下载地址：https://github.com/sequenceiq/docker-spark/blob/master/Dockerfile
 
 4、启动容器
-
 我搭建一个master和两个worker2 创建一个master容器：
 
 docker run --name master -it -p 8088:8088 -p 8042:8042 -p 8085:8080 -p 4040:4040 -p 7077:7077 -p 2022:22  -v /data:/data  -h master sequenceiq/spark:1.6.0 bash
