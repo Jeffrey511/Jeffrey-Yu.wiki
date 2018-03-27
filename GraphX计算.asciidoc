@@ -23,7 +23,7 @@ import org.apache.spark.rdd.RDD
 import java.util.Calendar
 
 // 先导入边
-val graph = GraphLoader.edgeListFile(sc, "data/page-rank-yt-data.txt")
+val graph = GraphLoader.edgeListFile(sc, "file:///root/page-rank-yt-data.txt")
 
 // 计算图中边和节点等信息
 
