@@ -1,0 +1,33 @@
+
+
+
+
+Master URL Meaning
+local	           用一个worker线程本地运行Spark
+local[K]	   用k个worker线程本地运行Spark(理想情况下，设置这个值为你的机器的核数)
+local	           用尽可能多的worker线程本地运行Spark
+spark://HOST:PORT  连接到给定的Spark独立部署集群master。端口必须是master配置的端口，默认是7077
+mesos://HOST:PORT  连接到给定的mesos集群
+yarn-client	   以client模式连接到Yarn集群。群集位置将基于通过HADOOP_CONF_DIR变量找到
+yarn-cluster	   以cluster模式连接到Yarn集群。群集位置将基于通过HADOOP_CONF_DIR变量找到
+
+
+集群启动脚本
+(1) 为用启动脚本启动Spark独立集群，在Spark目录建立名conf/slaves文件，这文件包含所有要启动的Spark worker所在机器主机名，一行一个。
+(2) 如果conf/slaves不存在，启动脚本默认为单个机器（localhost），这台机器对于测试是有用的。注意，master机器通过ssh访问所有的worker。
+(3) 默认情况下，SSH是并行运行，需设置无密码（采用私有密钥）访问。如果没设置无密码访问，可设置环境变量SPARK_SSH_FOREGROUND，为每个worker提供密码。
+(4)一旦设置了slaves这个文件，就可以通过下面的shell脚本启动或者停止集群。
+   sbin/start-master.sh：在机器上启动一个master实例
+   sbin/start-slaves.sh：在每台机器上启动一个slave实例
+   sbin/start-all.sh：同时启动一个master实例和所有slave实例
+   sbin/stop-master.sh：停止master实例
+   sbin/stop-slaves.sh：停止所有slave实例
+   sbin/stop-all.sh：停止master实例和所有slave实例
+
+
+
+
+
+
+
+
