@@ -133,4 +133,3 @@ DELETE n,r
 		(a:Person) //a Person
 		(a:Person {name:"Keanu Reeves"}) //a Person with properties
 		(a:Person)-[:ACTED_IN]->(m:Movie) //a Person that ACTED_IN some movie
-			
